@@ -223,20 +223,26 @@ do_move:
 chain_check:
     print_str(msg_captured)
 
-    # Phong Vua khi dang an: KHONG ket thuc luot (de bai muc 1.2.4, Hinh 8).
-    # apply_move da doi quan thanh KING, nen can_chain ben duoi tu xet ca 4 huong
-    # (an lui) cho quan vua len Vua.
+    move $a0, $s1                    # quan dang dung o o dich
+    jal  can_chain
+    beqz $v0, end_turn               # het chain -> doi luot ngay, khong ve them
 
-    # [C.1c] Highlight o hien tai truoc khi hoi nuoc tiep
+    # Con an tiep: highlight o hien tai roi hoi nuoc tiep
     sw   $s1, selected_square
     li   $t0, 1
     sw   $t0, hl_capture_only        # chi highlight nuoc an trong chuoi chain
     lw   $a0, current_player
-    jal  draw_board                  # Bitmap to mau o dang chain
+    jal  draw_board
 
-    move $a0, $s1                    # quan dang dung o o dich
-    jal  can_chain
-    beqz $v0, chain_done_highlight
+    li   $t0, -1
+    sw   $t0, selected_square        # reset highlight
+    sw   $zero, hl_capture_only
+
+    print_str(msg_chaining)
+    print_str(msg_enter_land)
+    read_int
+    move $s0, $s1                    # o xuat phat cua nhay tiep
+    move $s2, $v0                    # o dich moi
 
 chain_done_highlight:
     li   $t0, -1
