@@ -244,17 +244,6 @@ chain_check:
     move $s0, $s1                    # o xuat phat cua nhay tiep
     move $s2, $v0                    # o dich moi
 
-chain_done_highlight:
-    li   $t0, -1
-    sw   $t0, selected_square        # reset highlight
-    sw   $zero, hl_capture_only
-
-    beqz $v0, end_turn
-    print_str(msg_chaining)
-    print_str(msg_enter_land)
-    read_int
-    move $s0, $s1                    # o xuat phat cua nhay tiep
-    move $s2, $v0                    # o dich moi
 chain_try:
     move $a0, $s0
     move $a1, $s2
